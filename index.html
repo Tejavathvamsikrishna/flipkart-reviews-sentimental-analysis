@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipkart Review Sentiment Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script>
+        function validateInput() {
+            const review = document.getElementById('review').value;
+            const regex = /^[a-zA-Z\s]+$/;  // Regular expression to allow only letters and spaces
+
+            if (!regex.test(review)) {
+                alert('Invalid input: Please enter a valid review containing letters and spaces only.');
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center">Flipkart Review Sentiment Analysis</h1>
+
+        <!-- Explanation Section -->
+        <div class="explanation mt-4">
+            <h2>About Our Website</h2>
+            <p>This website uses machine learning techniques to analyze customer reviews from Flipkart. By simply entering a product review, the system predicts whether the sentiment behind the review is <strong>Positive</strong> or <strong>Negative</strong>. The aim is to help users understand the general sentiment of product feedback quickly.</p>
+            <p><strong>How It Works:</strong> Enter a review in the text box below and click "Predict Sentiment". The system will process your input using a pre-trained model and display whether the review sentiment is positive or negative.</p>
+        </div>
+
+        <!-- Form with validation -->
+        <form action="/predict" method="POST" class="mt-4" onsubmit="return validateInput()">
+            <div class="form-group">
+                <label for="review">Enter a Review:</label>
+                <textarea name="review" id="review" class="form-control" rows="3" required></textarea>
+            </div>
+            <div style="display: flex; justify-content: center; margin-top: 20px;">
+                <button type="submit" class="btn btn-primary">Predict Sentiment</button>
+            </div>
+        </form>
+
+        <!-- Display the prediction result -->
+        {% if prediction_text %}
+        <div class="alert alert-info mt-3">
+            <h4>{{ prediction_text }}</h4>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
+
